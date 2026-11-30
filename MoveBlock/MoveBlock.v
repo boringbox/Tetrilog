@@ -10,25 +10,35 @@ new x and y - to check whether this move is valid to check with collision module
 
 */
 
-module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,  
-    curr_x0, curr_x1, curr_x2, curr_x3, curr_y0, curr_y1, curr_y2, curr_y3,
-    old_x0,  old_x1,  old_x2,  old_x3,  old_y0,  old_y1,  old_y2,  old_y3,
-    new_x0, new_x1, new_x2, new_x3, new_y0, new_y1, new_y2, new_y3, 
-    block_moved, render_idle, blocked, busy); 
+module MoveBlock(
+    Clock, Resetn, cmd_in, cmd_valid, piece, spawn,
+    done, lock_req, current_piece_id,
+    curr_x0, curr_x1, curr_x2, curr_x3,
+    curr_y0, curr_y1, curr_y2, curr_y3,
+    old_x0, old_x1, old_x2, old_x3,
+    old_y0, old_y1, old_y2, old_y3,
+    new_x0, new_x1, new_x2, new_x3,
+    new_y0, new_y1, new_y2, new_y3,
+    block_moved, render_idle, blocked, busy
+);
 
     // cmd_in from PlayerDecoder, tells us whether its move down, left or right
     // cmd_valid one clock cycle of the command being passed in
     input Clock, Resetn, cmd_valid;
-    input [2:0] cmd_in; 
-    input [2:0] piece; 
+    input [2:0] cmd_in;
+    input [2:0] piece;
     input spawn, render_idle, blocked;
 
-    output done; 
-    output block_moved, busy; 
-    output [3:0] curr_x0, curr_x1, curr_x2, curr_x3, old_x0, old_x1, old_x2, old_x3,
-                 new_x0, new_x1, new_x2, new_x3;
-    output [4:0] curr_y0, curr_y1, curr_y2, curr_y3, old_y0, old_y1, old_y2, old_y3,
-                 new_y0, new_y1, new_y2, new_y3;
+    output done, lock_req, block_moved, busy;
+    output [2:0] current_piece_id;
+
+    output [3:0] curr_x0, curr_x1, curr_x2, curr_x3;
+    output [3:0] old_x0, old_x1, old_x2, old_x3;
+    output [3:0] new_x0, new_x1, new_x2, new_x3;
+
+    output [4:0] curr_y0, curr_y1, curr_y2, curr_y3;
+    output [4:0] old_y0, old_y1, old_y2, old_y3;
+    output [4:0] new_y0, new_y1, new_y2, new_y3;
 
     // States
     parameter [2:0] IDLE = 3'b001;
@@ -64,8 +74,15 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
     reg sent;      // render has accepted block_moved
    
     wire is_move;
+    wire edge_blocked;
+    wire move_blocked;
+    
     assign is_move = (cmd == CMD_LEFT) || (cmd == CMD_RIGHT) || (cmd == CMD_DOWN); // something is moving
 
+    // protection against moving left past column 0.
+    assign edge_blocked = (cmd == CMD_LEFT && px == 4'd0);
+
+    assign move_blocked = blocked || edge_blocked;
 
     // Assign cx and cy
     always @(*)
@@ -76,7 +93,10 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
         CMD_LEFT:  cx = px - 4'd1;
         CMD_RIGHT: cx = px + 4'd1;
         CMD_DOWN:  cy = py + 5'd1;
-        default:   ;
+        default: begin
+                cx = px;
+                cy = py;
+            end
         endcase
     end
 
@@ -108,10 +128,22 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
     assign old_x2 = ox + dx2; assign old_y2 = oy + dy2;
     assign old_x3 = ox + dx3; assign old_y3 = oy + dy3;
 
+    //new coordinates sent to collision detector
+     assign new_x0 = cx + dx0;
+    assign new_y0 = cy + dy0;
+
+    assign new_x1 = cx + dx1;
+    assign new_y1 = cy + dy1;
+
+    assign new_x2 = cx + dx2;
+    assign new_y2 = cy + dy2;
+
+    assign new_x3 = cx + dx3;
+    assign new_y3 = cy + dy3;
+    
     // FSM Combinational
     // cases: 
-    always @(*)
-    begin: state_table
+    always @(*) begin
         case(y_Q)
             IDLE: 
             begin 
@@ -144,8 +176,7 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
     end
 
     // FSM Sequential 
-    always@(posedge Clock)
-    begin: state_FFs
+    always@(posedge Clock) begin
         if(!Resetn)
             y_Q <= IDLE;
         else 
@@ -156,7 +187,7 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
     begin
         if (!Resetn)
         begin
-            cmd <= 3'd0;  shape <= 3'd0;
+            cmd <= CMD_NONE;  shape <= 3'd0;
             px <= SPAWN_X;  py <= SPAWN_Y;
             ox <= SPAWN_X;  oy <= SPAWN_Y;
         end
@@ -167,7 +198,8 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
             ox <= SPAWN_X;  oy <= SPAWN_Y;           // old = curr: nothing to erase
         end
         else if (y_Q == IDLE && cmd_valid)
-            cmd <= cmd_in;                           // save the command
+            cmd <= cmd_in;                            // save the command
+    end
         else if (y_Q == RECEIVE && is_move && !blocked)
         begin
             ox <= px;  oy <= py;                     // remember where we were
@@ -175,11 +207,23 @@ module MoveBlock(Clock, Resetn, cmd_in, cmd_valid, piece, spawn, done,
         end
     end
 
-    always @(posedge Clock)
+    always @(posedge Clock) begin
         if (!Resetn || y_Q != PLOT) sent <= 1'b0;
         else if (render_idle)       sent <= 1'b1;
- 
+    end
+
+    //output signals
         assign block_moved = (y_Q == PLOT) && !sent;
-        assign busy        = (y_Q != IDLE);
+
+    assign busy = (y_Q != IDLE);
+
+    assign done = (y_Q == PLOT) && sent && render_idle;
+
+    assign lock_req =
+        (y_Q == RECEIVE) &&
+        (cmd == CMD_DOWN) &&
+        move_blocked;
+
+    assign current_piece_id = shape;
 
 endmodule
