@@ -579,6 +579,7 @@ render RENDER_1 (
 	.old_y0(old_y0), .old_y1(old_y1), .old_y2(old_y2), .old_y3(old_y3),
 	.curr_x0(cur_x0), .curr_x1(cur_x1), .curr_x2(cur_x2), .curr_x3(cur_x3),
 	.curr_y0(cur_y0), .curr_y1(cur_y1), .curr_y2(cur_y2), .curr_y3(cur_y3),
+	.curr_shape(mb_shape),
 	.board_we(board_we), .board_wdata(colours[(sync_y*10 + sync_x)*3 +: 3]),
 	.board_wx(sync_x), .board_wy(sync_y),
 	.render_idle(render_idle),

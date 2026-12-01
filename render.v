@@ -4,7 +4,7 @@
 
 // Bitmaps from: https://github.com/arbiter34/Bitmap-Tetris
 
-module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0, old_x1, old_x2, old_x3, old_y0, old_y1, old_y2, old_y3, curr_x0, curr_x1, curr_x2, curr_x3, curr_y0, curr_y1, curr_y2, curr_y3, board_we, board_wdata, board_wx, board_wy, render_idle, VGA_R, VGA_G, VGA_B,
+module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0, old_x1, old_x2, old_x3, old_y0, old_y1, old_y2, old_y3, curr_x0, curr_x1, curr_x2, curr_x3, curr_y0, curr_y1, curr_y2, curr_y3, curr_shape, board_we, board_wdata, board_wx, board_wy, render_idle, VGA_R, VGA_G, VGA_B,
                 VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK); 
 
     input CLOCK_50;
@@ -24,11 +24,15 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     
     input [3:0] curr_x0, curr_x1, curr_x2, curr_x3; // 4 bit to hold 0-9
     input [4:0] curr_y0, curr_y1, curr_y2, curr_y3; // 5 bit to hold 0-19
+
+    // Falling piece. Same ids as rotate / MoveBlock.
+    // 1 I light blue, 2 O yellow, 3 T purple, 4 J blue, 5 L orange, 6 S green, 7 Z red
+    input [2:0] curr_shape;
     
     // board writing
     input board_we; // enable (to update cell)
     input [2:0] board_wdata; // data in grid cell
-    // 000 = empty, 001 = colour (other codes will be used for different colours)
+    // 000 = empty, otherwise the piece id (same coding as curr_shape)
 
     input [3:0] board_wx; // cell coord x
     input [4:0] board_wy; // cell coord y
@@ -46,11 +50,11 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     output VGA_CLK;
 
     // Board setup
-    parameter COLS = 10, ROWS = 20, CELL = 32;
-    parameter X_OFFSET = 10'd160; 
+    // 20 rows must fit in 480 lines: 480 / 20 = 24 px cells (32 px cells put rows 15-19 off-screen)
+    parameter COLS = 10, ROWS = 20, CELL = 24;
+    parameter X_OFFSET = 10'd200; // (640 - 10*24) / 2 centres the board
     parameter Y_OFFSET = 9'd0;
     parameter BG = 9'b0; // black bg colour
-    parameter GREEN = 9'b000111001; // turquoise ish green?
 
     // State codes
     parameter S_INIT = 4'd0;
@@ -137,23 +141,28 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
                 draw_start = 1'b1;
             S_DRAW_ACTIVE, S_DRAW_PLACED:
             begin
-                solid_colour = GREEN;
+                use_mif = 1'b1;
                 draw_start = 1'b1;
             end
             S_CLEAR:
             begin
-                solid_colour = (board[gy][gx] != 3'b000) ? GREEN : BG;
+                use_mif = (board[gy][gx] != 3'b000);
                 draw_start = 1'b1;
             end
             S_ERASE_WAIT:
-					inc_cell = draw_done && (Y_D != S_IDLE);
-				S_DRAW_ACTIVE_WAIT, S_DRAW_PLACED_WAIT:
-				begin
-                solid_colour = GREEN;
-					 inc_cell = draw_done && (Y_D != S_IDLE);
-				end
-            S_INIT_WAIT, S_CLEAR_WAIT:
+                inc_cell = draw_done && (Y_D != S_IDLE);
+            S_DRAW_ACTIVE_WAIT, S_DRAW_PLACED_WAIT:
+            begin
+                use_mif = 1'b1;
+                inc_cell = draw_done && (Y_D != S_IDLE);
+            end
+            S_INIT_WAIT:
                 step_grid = draw_done && (Y_D != S_IDLE);
+            S_CLEAR_WAIT:
+            begin
+                use_mif = (board[gy][gx] != 3'b000);
+                step_grid = draw_done && (Y_D != S_IDLE);
+            end
         endcase
     end
 
@@ -233,11 +242,13 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     wire grid_walk = (y_Q == S_INIT  || y_Q == S_INIT_WAIT || y_Q == S_CLEAR || y_Q == S_CLEAR_WAIT);
     wire [3:0] grid_x = grid_walk ? gx : sel_x; // walk the entire grid, or just the cells for the block 
     wire [4:0] grid_y = grid_walk ? gy : sel_y;
+    // A full-board redraw paints the colour stored in the cell. The falling piece uses its shape.
+    wire [2:0] tile_id = grid_walk ? board[gy][gx] : curr_shape;
 
     draw_square #(.CELL(CELL), .X_OFFSET(X_OFFSET), .Y_OFFSET(Y_OFFSET)) DRAWER (
         .clock(CLOCK_50), .resetn(resetn), .start(draw_start),
         .grid_x(grid_x), .grid_y(grid_y),
-        .use_mif(use_mif), .solid_colour(solid_colour),
+        .use_mif(use_mif), .tile_id(tile_id), .solid_colour(solid_colour),
         .done(draw_done), .pix_x(pix_x), .pix_y(pix_y),
         .write(write), .vga_colour(vga_colour));
 
@@ -259,28 +270,76 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
 
 endmodule
 
-module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, solid_colour, done, pix_x, pix_y, write, vga_colour);
+module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, tile_id, solid_colour, done, pix_x, pix_y, write, vga_colour);
     input clock, resetn, start, use_mif;
     input [3:0] grid_x;
     input [4:0] grid_y;
+    input [2:0] tile_id; // 1 I, 2 O, 3 T, 4 J, 5 L, 6 S, 7 Z
     input [8:0] solid_colour;
     output done;
-    output [9:0] pix_x; // based on vga adapter
-    output [8:0] pix_y; // based on vga adapter
+    output reg [9:0] pix_x; // based on vga adapter
+    output reg [8:0] pix_y; // based on vga adapter
     output reg write;
     output [8:0] vga_colour;
 
     parameter CELL = 32;
     parameter X_OFFSET = 10'd160;
     parameter Y_OFFSET = 9'd0;
-    parameter ADDR_W = 10;          // 2^10 = 1024 = 32*32 (bit width of cell)
-    parameter DEPTH = CELL * CELL; // square.mif DEPTH
+    parameter ADDR_W = 10;   // 2^10 = 1024
+    parameter DEPTH = 1024;  // each colour MIF is 32*32; CELL only sets the scan size
 
    parameter S_WAIT = 2'b00, S_X = 2'b01, S_Y = 2'b10, S_DONE = 2'b11;
 
     reg [1:0] y_Q, Y_D;
     reg [5:0] Xc, Yc;
     reg Lxc, Lyc, Exc, Eyc;
+    reg write_now;
+
+    // Scale the CELL x CELL scan onto the 32x32 tile (nearest neighbour), so the
+    // whole tile is shown at any cell size. TILE_SCALE = 64 * 32 / CELL (64 = exact at CELL 32).
+    parameter TILE_SCALE = 2048 / CELL;
+    wire [12:0] tx_full = Xc * TILE_SCALE;
+    wire [12:0] ty_full = Yc * TILE_SCALE;
+    wire [4:0] tx = tx_full[10:6];
+    wire [4:0] ty = ty_full[10:6];
+    wire [ADDR_W-1:0] rom_addr = {ty, tx};
+    // One M10K tile per piece. A clocked read is what makes Quartus keep these
+    // in the RAM summary; a direct altsyncram instance was deleted during synthesis.
+    // Paths are relative to the Quartus project at the repo root.
+    reg [8:0] rom_i [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/light_blue.mif" ramstyle = "M10K" */;
+    reg [8:0] rom_o [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/yellow.mif" ramstyle = "M10K" */;
+    reg [8:0] rom_t [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/purple.mif" ramstyle = "M10K" */;
+    reg [8:0] rom_j [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/blue.mif" ramstyle = "M10K" */;
+    reg [8:0] rom_l [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/orange.mif" ramstyle = "M10K" */;
+    reg [8:0] rom_s [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/green.mif" ramstyle = "M10K" */;
+    reg [8:0] rom_z [0:DEPTH-1] /* synthesis ram_init_file = "block_assets/red.mif" ramstyle = "M10K" */;
+    reg [8:0] pix_i, pix_o, pix_t, pix_j, pix_l, pix_s, pix_z;
+    reg [2:0] tile_id_q;
+    reg [8:0] rom_colour;
+
+    always @(posedge clock)
+    begin
+        pix_i <= rom_i[rom_addr];
+        pix_o <= rom_o[rom_addr];
+        pix_t <= rom_t[rom_addr];
+        pix_j <= rom_j[rom_addr];
+        pix_l <= rom_l[rom_addr];
+        pix_s <= rom_s[rom_addr];
+        pix_z <= rom_z[rom_addr];
+        tile_id_q <= tile_id; // same cycle as the ROM address, so the mux matches the pixel
+    end
+
+    always @(*)
+        case (tile_id_q)
+            3'd1: rom_colour = pix_i; // I light blue
+            3'd2: rom_colour = pix_o; // O yellow
+            3'd3: rom_colour = pix_t; // T purple
+            3'd4: rom_colour = pix_j; // J blue
+            3'd5: rom_colour = pix_l; // L orange
+            3'd6: rom_colour = pix_s; // S green
+            3'd7: rom_colour = pix_z; // Z red
+            default: rom_colour = pix_i;
+        endcase
 
     always @(*)
         case (y_Q)
@@ -293,12 +352,12 @@ module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, solid_colour, 
 
     always @(*)
     begin
-        Lxc = 1'b0; Lyc = 1'b0; Exc = 1'b0; Eyc = 1'b0; write = 1'b0;
+        Lxc = 1'b0; Lyc = 1'b0; Exc = 1'b0; Eyc = 1'b0; write_now = 1'b0;
         case (y_Q)
-            S_WAIT: begin Lxc = 1'b1; Lyc = 1'b1; end   // hold counters at 0
-            S_X:    begin Exc = 1'b1; write = 1'b1; end // write this pixel, step X
-            S_Y:    begin Lxc = 1'b1; Eyc = 1'b1; end   // reload X, step Y
-            S_DONE: begin Lxc = 1'b1; Lyc = 1'b1; end   // reload both; write stays 0
+            S_WAIT: begin Lxc = 1'b1; Lyc = 1'b1; end       // hold counters at 0
+            S_X:    begin Exc = 1'b1; write_now = 1'b1; end // write this pixel, step X
+            S_Y:    begin Lxc = 1'b1; Eyc = 1'b1; end       // reload X, step Y
+            S_DONE: begin Lxc = 1'b1; Lyc = 1'b1; end       // reload both; write stays 0
         endcase
     end
 
@@ -318,9 +377,26 @@ module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, solid_colour, 
         else if (Lyc)       Yc <= 6'd0;
         else if (Eyc)       Yc <= Yc + 1'b1;
 
-    assign pix_x = X_OFFSET + (grid_x * CELL) + Xc;
-    assign pix_y = Y_OFFSET + (grid_y * CELL) + Yc;
-    assign vga_colour = solid_colour;
+    // The tile ROMs are registered, so rom_colour is the pixel addressed on
+    // the previous cycle. Delay x, y, and write by that same clock. The last
+    // pixel is written during S_Y, and done rises in S_DONE one cycle later.
+    always @(posedge clock)
+    begin
+        if (!resetn)
+        begin
+            pix_x <= 10'd0;
+            pix_y <= 9'd0;
+            write <= 1'b0;
+        end
+        else
+        begin
+            pix_x <= X_OFFSET + (grid_x * CELL) + Xc;
+            pix_y <= Y_OFFSET + (grid_y * CELL) + Yc;
+            write <= write_now;
+        end
+    end
+
+    assign vga_colour = use_mif ? rom_colour : solid_colour;
     assign done = (y_Q == S_DONE);
-    
+
 endmodule
