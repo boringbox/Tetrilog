@@ -54,7 +54,7 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     parameter COLS = 10, ROWS = 20, CELL = 24;
     parameter X_OFFSET = 10'd200; // (640 - 10*24) / 2 centres the board
     parameter Y_OFFSET = 9'd0;
-    parameter BG = 9'b0; // black bg colour
+    parameter BG = 9'b111111111; // bg colour (white)
 
     // State codes
     parameter S_INIT = 4'd0;

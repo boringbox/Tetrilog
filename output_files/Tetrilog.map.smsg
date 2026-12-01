@@ -1,2 +1,2 @@
-Info (10281): Verilog HDL Declaration information at game_over.v(11): object "game_over" differs only in case from object "GAME_OVER" in the same scope File: C:/intelFPGA_lite/18.1/ece241/Tetrilog/game_over.v Line: 11
-Info (10281): Verilog HDL Declaration information at Tetrilog.v(120): object "score" differs only in case from object "SCORE" in the same scope File: C:/intelFPGA_lite/18.1/ece241/Tetrilog/Tetrilog.v Line: 120
+Info (10281): Verilog HDL Declaration information at game_over.v(11): object "game_over" differs only in case from object "GAME_OVER" in the same scope File: C:/Users/chenm330/Tetrilog/game_over.v Line: 11
+Info (10281): Verilog HDL Declaration information at Tetrilog.v(120): object "score" differs only in case from object "SCORE" in the same scope File: C:/Users/chenm330/Tetrilog/Tetrilog.v Line: 120

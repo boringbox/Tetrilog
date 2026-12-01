@@ -1,14 +1,14 @@
-Analysis & Synthesis Status : Successful - Mon Nov 30 18:22:53 2026
-Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Analysis & Synthesis Status : Successful - Tue Dec  1 16:07:48 2026
+Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 Revision Name : Tetrilog
 Top-level Entity Name : Tetrilog
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 1702
+Total registers : 1726
 Total pins : 36
 Total virtual pins : 0
-Total block memory bits : 2,764,800
-Total DSP Blocks : 1
+Total block memory bits : 2,829,312
+Total DSP Blocks : 3
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
 Total HSSI TX PCSs : 0

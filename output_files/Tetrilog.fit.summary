@@ -1,17 +1,17 @@
-Fitter Status : Successful - Mon Nov 30 18:28:17 2026
-Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Fitter Status : Successful - Tue Dec  1 16:14:52 2026
+Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 Revision Name : Tetrilog
 Top-level Entity Name : Tetrilog
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 4,966 / 32,070 ( 15 % )
-Total registers : 1711
+Logic utilization (in ALMs) : 5,083 / 32,070 ( 16 % )
+Total registers : 1733
 Total pins : 36 / 457 ( 8 % )
 Total virtual pins : 0
-Total block memory bits : 2,764,800 / 4,065,280 ( 68 % )
-Total RAM Blocks : 338 / 397 ( 85 % )
-Total DSP Blocks : 1 / 87 ( 1 % )
+Total block memory bits : 2,829,312 / 4,065,280 ( 70 % )
+Total RAM Blocks : 345 / 397 ( 87 % )
+Total DSP Blocks : 3 / 87 ( 3 % )
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
 Total HSSI TX PCSs : 0
