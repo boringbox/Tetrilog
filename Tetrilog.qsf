@@ -41,32 +41,11 @@ set_global_assignment -name DEVICE 5CSEMA5F31C6
 set_global_assignment -name TOP_LEVEL_ENTITY Tetrilog
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "00:04:17  NOVEMBER 26, 2026"
-set_global_assignment -name LAST_QUARTUS_VERSION "23.1std.0 Lite Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
-set_global_assignment -name VERILOG_FILE vga_pll.v
-set_global_assignment -name VERILOG_FILE vga_controller.v
-set_global_assignment -name VERILOG_FILE vga_address_translator.v
-set_global_assignment -name VERILOG_FILE vga_adapter.v
-set_global_assignment -name VERILOG_FILE scoring_controller.v
-set_global_assignment -name VERILOG_FILE rotate.v
-set_global_assignment -name VERILOG_FILE render.v
-set_global_assignment -name VERILOG_FILE Randomiser.v
-set_global_assignment -name VERILOG_FILE PS2_Controller.v
-set_global_assignment -name VERILOG_FILE LogicPlayerDecode.v
-set_global_assignment -name VERILOG_FILE MoveBlock.v
-set_global_assignment -name VERILOG_FILE LogicBlockCycling.v
-set_global_assignment -name VERILOG_FILE hold_controller.v
-set_global_assignment -name VERILOG_FILE gravity_system.v
-set_global_assignment -name VERILOG_FILE game_over.v
-set_global_assignment -name VERILOG_FILE falling_controller.v
-set_global_assignment -name VERILOG_FILE combo_detector.v
-set_global_assignment -name VERILOG_FILE collision_detector.v
-set_global_assignment -name VERILOG_FILE Altera_UP_PS2_Data_In.v
-set_global_assignment -name VERILOG_FILE Altera_UP_PS2_Command_Out.v
-set_global_assignment -name VERILOG_FILE Tetrilog.v
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_location_assignment PIN_AJ4 -to ADC_CS_N
@@ -902,3 +881,25 @@ set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VERILOG_FILE scoredisplay.v
+set_global_assignment -name VERILOG_FILE vga_pll.v
+set_global_assignment -name VERILOG_FILE vga_controller.v
+set_global_assignment -name VERILOG_FILE vga_address_translator.v
+set_global_assignment -name VERILOG_FILE vga_adapter.v
+set_global_assignment -name VERILOG_FILE scoring_controller.v
+set_global_assignment -name VERILOG_FILE rotate.v
+set_global_assignment -name VERILOG_FILE render.v
+set_global_assignment -name VERILOG_FILE Randomiser.v
+set_global_assignment -name VERILOG_FILE PS2_Controller.v
+set_global_assignment -name VERILOG_FILE LogicPlayerDecode.v
+set_global_assignment -name VERILOG_FILE MoveBlock.v
+set_global_assignment -name VERILOG_FILE LogicBlockCycling.v
+set_global_assignment -name VERILOG_FILE hold_controller.v
+set_global_assignment -name VERILOG_FILE gravity_system.v
+set_global_assignment -name VERILOG_FILE game_over.v
+set_global_assignment -name VERILOG_FILE falling_controller.v
+set_global_assignment -name VERILOG_FILE combo_detector.v
+set_global_assignment -name VERILOG_FILE collision_detector.v
+set_global_assignment -name VERILOG_FILE Altera_UP_PS2_Data_In.v
+set_global_assignment -name VERILOG_FILE Altera_UP_PS2_Command_Out.v
+set_global_assignment -name VERILOG_FILE Tetrilog.v
