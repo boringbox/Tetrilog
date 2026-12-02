@@ -15,7 +15,9 @@ A new piece takes that tick instead. The interval shortens as lines are cleared.
 */
 
 module Tetrilog(CLOCK_50, KEY, PS2_CLK, PS2_DAT,
-                VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
+                VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, 
+				AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, AUD_XCK, AUD_DACDAT,
+                FPGA_I2C_SCLK, FPGA_I2C_SDAT);
 
 /*****************************************************************************
 *                             Port Declarations                             *
@@ -25,6 +27,12 @@ input  [3:0] KEY;
 inout  PS2_CLK, PS2_DAT;
 output [7:0] VGA_R, VGA_G, VGA_B;
 output VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK;
+
+input  AUD_ADCDAT;
+inout  AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK;
+output AUD_XCK, AUD_DACDAT;
+output FPGA_I2C_SCLK;
+inout  FPGA_I2C_SDAT;
 
 /*****************************************************************************
 *                           Parameter Declarations                          *
@@ -193,6 +201,7 @@ begin: parse_logic
 	end
 end
 
+
 // Steps inside UPDATE
 parameter [2:0] U_START = 3'd0;
 parameter [2:0] U_LOCK  = 3'd1;
@@ -201,10 +210,44 @@ parameter [2:0] U_SHIFT = 3'd3;     // remove one full row per clock until none 
 parameter [2:0] U_SYNC  = 3'd4;
 parameter [2:0] U_DONE  = 3'd5;
 
-// line clear is on for the one cycle after a lock, before any row is removed.
+// line clear is on for the one cycle after a lock, before any row is removed
 assign line_clear_event = (Current == UPDATE) && (upd_step == U_CLEAR) && combo_detected;
 assign new_piece = need_spawn || ((Current == UPDATE) && (action == ACT_SPAWN));
 assign check_spawn = (Current == UPDATE) && (action == ACT_SPAWN) && (upd_step == U_DONE);
+
+// Sound selection
+parameter [15:0] LOCK_BASE  = 16'd0;
+parameter [15:0] LOCK_LAST  = 16'd3566;
+parameter [15:0] CLEAR_BASE = 16'd3567;
+parameter [15:0] CLEAR_LAST = 16'd16112;
+parameter [15:0] OVER_BASE  = 16'd16113;
+parameter [15:0] OVER_LAST  = 16'd22195;
+
+reg play_sound;
+reg [15:0] sound_start, sound_end;
+
+always @(*) 
+begin
+	play_sound  = 1'b0;
+	sound_start = 16'd0;
+	sound_end   = 16'd0;
+	if (line_clear_event) 
+	begin
+		play_sound  = 1'b1;
+		sound_start = CLEAR_BASE;
+		sound_end   = CLEAR_LAST;
+	end else if ((Current == UPDATE) && (upd_step == U_CLEAR)) 
+	begin
+		play_sound  = 1'b1;
+		sound_start = LOCK_BASE;
+		sound_end   = LOCK_LAST;
+	end else if (Game_Over) 
+	begin
+		play_sound  = 1'b1;
+		sound_start = OVER_BASE;
+		sound_end   = OVER_LAST;
+	end
+end
 
 // UPDATE / RENDER / WAIT outputs and done signals
 
@@ -586,5 +629,13 @@ render RENDER_1 (
 	.VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B),
 	.VGA_HS(VGA_HS), .VGA_VS(VGA_VS), .VGA_BLANK_N(VGA_BLANK_N),
 	.VGA_SYNC_N(VGA_SYNC_N), .VGA_CLK(VGA_CLK));
+
+sound_player #(.DEPTH(22196)) SOUND (
+	.CLOCK_50(CLOCK_50), .Resetn(Resetn),
+	.play(play_sound), .start_addr(sound_start), .end_addr(sound_end),
+	.AUD_ADCDAT(AUD_ADCDAT),
+	.AUD_BCLK(AUD_BCLK), .AUD_ADCLRCK(AUD_ADCLRCK), .AUD_DACLRCK(AUD_DACLRCK),
+	.AUD_XCK(AUD_XCK), .AUD_DACDAT(AUD_DACDAT),
+	.FPGA_I2C_SCLK(FPGA_I2C_SCLK), .FPGA_I2C_SDAT(FPGA_I2C_SDAT));
 
 endmodule
