@@ -219,11 +219,11 @@ assign check_spawn = (Current == UPDATE) && (action == ACT_SPAWN) && (upd_step =
 
 // Sound selection
 parameter [15:0] LOCK_BASE  = 16'd0;
-parameter [15:0] LOCK_LAST  = 16'd3566;
-parameter [15:0] CLEAR_BASE = 16'd3567;
-parameter [15:0] CLEAR_LAST = 16'd16112;
-parameter [15:0] OVER_BASE  = 16'd16113;
-parameter [15:0] OVER_LAST  = 16'd22195;
+parameter [15:0] LOCK_LAST  = 16'd1783;
+parameter [15:0] CLEAR_BASE = 16'd1784;
+parameter [15:0] CLEAR_LAST = 16'd8056;
+parameter [15:0] OVER_BASE  = 16'd8057;
+parameter [15:0] OVER_LAST  = 16'd11098;
 
 reg play_sound;
 reg [15:0] sound_start, sound_end;
@@ -632,7 +632,7 @@ render RENDER_1 (
 	.VGA_HS(VGA_HS), .VGA_VS(VGA_VS), .VGA_BLANK_N(VGA_BLANK_N),
 	.VGA_SYNC_N(VGA_SYNC_N), .VGA_CLK(VGA_CLK));
 
-sound_player #(.DEPTH(22196)) SOUND (
+sound_player #(.DEPTH(11099)) SOUND (
 	.CLOCK_50(CLOCK_50), .Resetn(Resetn),
 	.play(play_sound), .start_addr(sound_start), .end_addr(sound_end),
 	.AUD_ADCDAT(AUD_ADCDAT),

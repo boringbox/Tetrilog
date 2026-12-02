@@ -3,103 +3,151 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -2.002
-TNS   : -8.417
+Slack : -4.477
+TNS   : -17.298
+
+Type  : Slow 1100mV 85C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -2.408
+TNS   : -122.824
 
 Type  : Slow 1100mV 85C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 27.015
+Slack : 26.538
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.322
+Slack : 0.221
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.393
+Slack : 0.425
 TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : 0.445
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -0.394
+TNS   : -38.628
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.851
+Slack : 8.852
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.759
+Slack : 18.753
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -2.666
-TNS   : -13.018
+Slack : -4.345
+TNS   : -22.214
+
+Type  : Slow 1100mV 0C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -2.400
+TNS   : -118.585
 
 Type  : Slow 1100mV 0C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 27.631
+Slack : 27.000
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.304
+Slack : 0.208
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.387
+Slack : 0.419
 TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : 0.455
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -0.394
+TNS   : -37.917
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.809
+Slack : 8.799
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.736
+Slack : 18.732
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Setup 'CLOCK_50'
-Slack : 8.732
-TNS   : 0.000
+Slack : -3.605
+TNS   : -3.605
+
+Type  : Fast 1100mV 85C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -1.183
+TNS   : -52.520
 
 Type  : Fast 1100mV 85C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 30.454
+Slack : 30.586
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.175
+Slack : 0.128
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : 0.166
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.238
+Slack : 0.233
 TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -0.003
+TNS   : -0.019
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.807
+Slack : 8.787
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.877
+Slack : 18.880
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Setup 'CLOCK_50'
-Slack : 9.361
-TNS   : 0.000
+Slack : -3.059
+TNS   : -3.059
+
+Type  : Fast 1100mV 0C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : -1.026
+TNS   : -44.569
 
 Type  : Fast 1100mV 0C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 31.763
+Slack : 31.777
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.167
+Slack : 0.118
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : 0.155
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.218
+Slack : 0.220
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
+Slack : 0.030
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
@@ -107,7 +155,7 @@ Slack : 1.666
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.800
+Slack : 8.781
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'

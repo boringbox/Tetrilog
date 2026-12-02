@@ -1,8 +1,7 @@
 // Sounds from: https://sounds.spriters-resource.com/game_boy_gbc/tetris/asset/439280/
 
 module sound_player #(
-    parameter DEPTH = 2048, 
-    parameter LAST = 16d'2047 
+    parameter DEPTH = 2048 
 ) (    
     input CLOCK_50,
     input Resetn,
@@ -24,7 +23,7 @@ wire reset = ~Resetn;
 
 wire audio_out_allowed;
 wire [31:0] q_data;
-reg [31:0] lc_audio_o, rc_audio_o, 
+reg [31:0] lc_audio_o, rc_audio_o;
 reg w_audio_o;
 
 reg playback;
