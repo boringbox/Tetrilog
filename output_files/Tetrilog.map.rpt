@@ -1,5 +1,5 @@
 Analysis & Synthesis report for Tetrilog
-Wed Dec 02 16:37:00 2026
+Wed Dec 02 17:46:15 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 
 
@@ -126,13 +126,13 @@ refer to the applicable agreement for further details.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Wed Dec 02 16:37:00 2026           ;
+; Analysis & Synthesis Status     ; Successful - Wed Dec 02 17:46:15 2026           ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Standard Edition ;
 ; Revision Name                   ; Tetrilog                                        ;
 ; Top-level Entity Name           ; Tetrilog                                        ;
 ; Family                          ; Cyclone V                                       ;
 ; Logic utilization (in ALMs)     ; N/A                                             ;
-; Total registers                 ; 1970                                            ;
+; Total registers                 ; 1971                                            ;
 ; Total pins                      ; 86                                              ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 3,192,672                                       ;
@@ -241,16 +241,16 @@ refer to the applicable agreement for further details.
 ; Number detected on machine ; 12          ;
 ; Maximum allowed            ; 6           ;
 ;                            ;             ;
-; Average used               ; 3.64        ;
+; Average used               ; 2.79        ;
 ; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  57.8%      ;
-;     Processor 3            ;  57.8%      ;
-;     Processor 4            ;  57.8%      ;
-;     Processor 5            ;  45.4%      ;
-;     Processor 6            ;  45.3%      ;
+;     Processor 2            ;  39.5%      ;
+;     Processor 3            ;  39.5%      ;
+;     Processor 4            ;  39.5%      ;
+;     Processor 5            ;  30.3%      ;
+;     Processor 6            ;  30.3%      ;
 +----------------------------+-------------+
 
 
@@ -353,16 +353,16 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 5709           ;
+; Estimate of Logic utilization (ALMs needed) ; 5871           ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 8464           ;
-;     -- 7 input functions                    ; 828            ;
-;     -- 6 input functions                    ; 2050           ;
-;     -- 5 input functions                    ; 1982           ;
+; Combinational ALUT usage for logic          ; 8642           ;
+;     -- 7 input functions                    ; 743            ;
+;     -- 6 input functions                    ; 2283           ;
+;     -- 5 input functions                    ; 1997           ;
 ;     -- 4 input functions                    ; 1612           ;
-;     -- <=3 input functions                  ; 1992           ;
+;     -- <=3 input functions                  ; 2007           ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 1970           ;
+; Dedicated logic registers                   ; 1971           ;
 ;                                             ;                ;
 ; I/O pins                                    ; 86             ;
 ; Total MLAB memory bits                      ; 0              ;
@@ -374,9 +374,9 @@ refer to the applicable agreement for further details.
 ;     -- PLLs                                 ; 2              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 2409           ;
-; Total fan-out                               ; 60301          ;
-; Average fan-out                             ; 5.41           ;
+; Maximum fan-out                             ; 2410           ;
+; Total fan-out                               ; 61220          ;
+; Average fan-out                             ; 5.40           ;
 +---------------------------------------------+----------------+
 
 
@@ -385,23 +385,23 @@ refer to the applicable agreement for further details.
 +----------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------+--------------+
 ; Compilation Hierarchy Node                                     ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                                                                                                                          ; Entity Name                    ; Library Name ;
 +----------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------+--------------+
-; |Tetrilog                                                      ; 8464 (6005)         ; 1970 (836)                ; 3192672           ; 3          ; 86   ; 0            ; |Tetrilog                                                                                                                                                                                                                                                    ; Tetrilog                       ; work         ;
+; |Tetrilog                                                      ; 8642 (6003)         ; 1971 (836)                ; 3192672           ; 3          ; 86   ; 0            ; |Tetrilog                                                                                                                                                                                                                                                    ; Tetrilog                       ; work         ;
 ;    |LogicPlayerDecode:KB|                                      ; 139 (22)            ; 99 (6)                    ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|LogicPlayerDecode:KB                                                                                                                                                                                                                               ; LogicPlayerDecode              ; work         ;
 ;       |PS2_Controller:PS2|                                     ; 117 (6)             ; 93 (5)                    ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2                                                                                                                                                                                                            ; PS2_Controller                 ; work         ;
 ;          |Altera_UP_PS2_Command_Out:PS2_Command_Out|           ; 97 (97)             ; 63 (63)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out                                                                                                                                                                  ; Altera_UP_PS2_Command_Out      ; work         ;
 ;          |Altera_UP_PS2_Data_In:PS2_Data_In|                   ; 14 (14)             ; 25 (25)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In                                                                                                                                                                          ; Altera_UP_PS2_Data_In          ; work         ;
-;    |MoveBlock:MB|                                              ; 149 (149)           ; 32 (32)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|MoveBlock:MB                                                                                                                                                                                                                                       ; MoveBlock                      ; work         ;
-;    |Randomiser:RNG|                                            ; 121 (5)             ; 19 (3)                    ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG                                                                                                                                                                                                                                     ; Randomiser                     ; work         ;
-;       |LFSR_16bit:RNG1|                                        ; 9 (9)               ; 16 (16)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG|LFSR_16bit:RNG1                                                                                                                                                                                                                     ; LFSR_16bit                     ; work         ;
+;    |MoveBlock:MB|                                              ; 166 (166)           ; 32 (32)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|MoveBlock:MB                                                                                                                                                                                                                                       ; MoveBlock                      ; work         ;
+;    |Randomiser:RNG|                                            ; 125 (5)             ; 19 (3)                    ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG                                                                                                                                                                                                                                     ; Randomiser                     ; work         ;
+;       |LFSR_16bit:RNG1|                                        ; 13 (13)             ; 16 (16)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG|LFSR_16bit:RNG1                                                                                                                                                                                                                     ; LFSR_16bit                     ; work         ;
 ;       |lpm_divide:Mod0|                                        ; 107 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG|lpm_divide:Mod0                                                                                                                                                                                                                     ; lpm_divide                     ; work         ;
 ;          |lpm_divide_m3m:auto_generated|                       ; 107 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG|lpm_divide:Mod0|lpm_divide_m3m:auto_generated                                                                                                                                                                                       ; lpm_divide_m3m                 ; work         ;
 ;             |sign_div_unsign_plh:divider|                      ; 107 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG|lpm_divide:Mod0|lpm_divide_m3m:auto_generated|sign_div_unsign_plh:divider                                                                                                                                                           ; sign_div_unsign_plh            ; work         ;
 ;                |alt_u_div_ove:divider|                         ; 107 (107)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|Randomiser:RNG|lpm_divide:Mod0|lpm_divide_m3m:auto_generated|sign_div_unsign_plh:divider|alt_u_div_ove:divider                                                                                                                                     ; alt_u_div_ove                  ; work         ;
-;    |collision_detector:COL_MOVE|                               ; 324 (324)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|collision_detector:COL_MOVE                                                                                                                                                                                                                        ; collision_detector             ; work         ;
+;    |collision_detector:COL_MOVE|                               ; 488 (488)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|collision_detector:COL_MOVE                                                                                                                                                                                                                        ; collision_detector             ; work         ;
 ;    |combo_detector:COMBO|                                      ; 72 (72)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|combo_detector:COMBO                                                                                                                                                                                                                               ; combo_detector                 ; work         ;
 ;    |gravity_controller:GRAV|                                   ; 106 (106)           ; 27 (27)                   ; 0                 ; 1          ; 0    ; 0            ; |Tetrilog|gravity_controller:GRAV                                                                                                                                                                                                                            ; gravity_controller             ; work         ;
-;    |render:RENDER_1|                                           ; 921 (583)           ; 699 (622)                 ; 2829312           ; 2          ; 0    ; 0            ; |Tetrilog|render:RENDER_1                                                                                                                                                                                                                                    ; render                         ; work         ;
-;       |draw_square:DRAWER|                                     ; 77 (77)             ; 39 (39)                   ; 64512             ; 2          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|draw_square:DRAWER                                                                                                                                                                                                                 ; draw_square                    ; work         ;
+;    |render:RENDER_1|                                           ; 918 (575)           ; 700 (622)                 ; 2829312           ; 2          ; 0    ; 0            ; |Tetrilog|render:RENDER_1                                                                                                                                                                                                                                    ; render                         ; work         ;
+;       |draw_square:DRAWER|                                     ; 82 (82)             ; 40 (40)                   ; 64512             ; 2          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|draw_square:DRAWER                                                                                                                                                                                                                 ; draw_square                    ; work         ;
 ;          |altsyncram:rom_i_rtl_0|                              ; 0 (0)               ; 0 (0)                     ; 9216              ; 0          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|altsyncram:rom_i_rtl_0                                                                                                                                                                                          ; altsyncram                     ; work         ;
 ;             |altsyncram_39e1:auto_generated|                   ; 0 (0)               ; 0 (0)                     ; 9216              ; 0          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|altsyncram:rom_i_rtl_0|altsyncram_39e1:auto_generated                                                                                                                                                           ; altsyncram_39e1                ; work         ;
 ;          |altsyncram:rom_j_rtl_0|                              ; 0 (0)               ; 0 (0)                     ; 9216              ; 0          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|altsyncram:rom_j_rtl_0                                                                                                                                                                                          ; altsyncram                     ; work         ;
@@ -428,14 +428,14 @@ refer to the applicable agreement for further details.
 ;          |vga_pll:mypll|                                       ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|vga_adapter:VGA|vga_pll:mypll                                                                                                                                                                                                      ; vga_pll                        ; work         ;
 ;             |altpll:altpll_component|                          ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component                                                                                                                                                                              ; altpll                         ; work         ;
 ;                |altpll_80u:auto_generated|                     ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|render:RENDER_1|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated                                                                                                                                                    ; altpll_80u                     ; work         ;
-;    |score_display:SD|                                          ; 167 (19)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD                                                                                                                                                                                                                                   ; score_display                  ; work         ;
+;    |score_display:SD|                                          ; 165 (19)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD                                                                                                                                                                                                                                   ; score_display                  ; work         ;
 ;       |HEXDisplay:H0|                                          ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H0                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
 ;       |HEXDisplay:H1|                                          ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H1                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
-;       |HEXDisplay:H2|                                          ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H2                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
-;       |HEXDisplay:H3|                                          ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H3                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
+;       |HEXDisplay:H2|                                          ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H2                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
+;       |HEXDisplay:H3|                                          ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H3                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
 ;       |HEXDisplay:H4|                                          ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H4                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
-;       |HEXDisplay:H5|                                          ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H5                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
-;       |doubledabble:D0|                                        ; 102 (102)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|doubledabble:D0                                                                                                                                                                                                                   ; doubledabble                   ; work         ;
+;       |HEXDisplay:H5|                                          ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|HEXDisplay:H5                                                                                                                                                                                                                     ; HEXDisplay                     ; work         ;
+;       |doubledabble:D0|                                        ; 103 (103)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|score_display:SD|doubledabble:D0                                                                                                                                                                                                                   ; doubledabble                   ; work         ;
 ;    |scoring_controller:SCORE|                                  ; 139 (53)            ; 44 (44)                   ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|scoring_controller:SCORE                                                                                                                                                                                                                           ; scoring_controller             ; work         ;
 ;       |lpm_divide:Div0|                                        ; 86 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|scoring_controller:SCORE|lpm_divide:Div0                                                                                                                                                                                                           ; lpm_divide                     ; work         ;
 ;          |lpm_divide_fbm:auto_generated|                       ; 86 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Tetrilog|scoring_controller:SCORE|lpm_divide:Div0|lpm_divide_fbm:auto_generated                                                                                                                                                                             ; lpm_divide_fbm                 ; work         ;
@@ -772,9 +772,9 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 1970  ;
-; Number of registers using Synchronous Clear  ; 1628  ;
-; Number of registers using Synchronous Load   ; 202   ;
+; Total registers                              ; 1971  ;
+; Number of registers using Synchronous Clear  ; 1632  ;
+; Number of registers using Synchronous Load   ; 203   ;
 ; Number of registers using Asynchronous Clear ; 59    ;
 ; Number of registers using Asynchronous Load  ; 0     ;
 ; Number of registers using Clock Enable       ; 1719  ;
@@ -821,60 +821,54 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------------------------------------------------+
-; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|gy[3]                                                                                                           ;
-; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|shape[2]                                                                                                           ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |Tetrilog|Randomiser:RNG|Piece[2]                                                                                                         ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|gy[0]                                                                                                           ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|shape[0]                                                                                                           ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |Tetrilog|Randomiser:RNG|Piece[1]                                                                                                         ;
 ; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|Yc[5]                                                                                        ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|gx[2]                                                                                                           ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[8]                                                                                                                        ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[17]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[27]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[32]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[46]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[52]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[69]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[74]                                                                                                                       ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|gx[0]                                                                                                           ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[9]                                                                                                                        ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[13]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[28]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[31]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[42]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[57]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[62]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[75]                                                                                                                       ;
 ; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[82]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[94]                                                                                                                       ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[105]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[114]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[125]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[130]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[146]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[153]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[165]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[174]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[186]                                                                                                                      ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[198]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[90]                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[109]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[112]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[120]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[139]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[148]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[155]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[167]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[173]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[181]                                                                                                                      ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|board[192]                                                                                                                      ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|cellID[1]                                                                                                       ;
-; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|py[4]                                                                                                              ;
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|rot[1]                                                                                                             ;
-; 4:1                ; 9 bits    ; 18 LEs        ; 0 LEs                ; 18 LEs                 ; Yes        ; |Tetrilog|MoveBlock:MB|orot[0]                                                                                                            ;
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|ox[1]                                                                                                              ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|cmd[0]                                                                                                             ;
-; 7:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|px[2]                                                                                                              ;
-; 7:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|px[1]                                                                                                              ;
-; 8:1                ; 3 bits    ; 15 LEs        ; 12 LEs               ; 3 LEs                  ; Yes        ; |Tetrilog|act_cmd[1]                                                                                                                      ;
-; 4:1                ; 120 bits  ; 240 LEs       ; 240 LEs              ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|Mux35                                                                                                           ;
-; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux22                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux8                                                                                                               ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux5                                                                                                               ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux29                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux37                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux24                                                                                                              ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux34                                                                                                              ;
-; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux68                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux53                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux41                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux47                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux73                                                                                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux42                                                                                                              ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux48                                                                                                              ;
-; 9:1                ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|grid_x[1]                                                                                                       ;
+; 4:1                ; 18 bits   ; 36 LEs        ; 0 LEs                ; 36 LEs                 ; Yes        ; |Tetrilog|MoveBlock:MB|orot[1]                                                                                                            ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|ox[1]                                                                                                              ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |Tetrilog|MoveBlock:MB|cmd[1]                                                                                                             ;
+; 8:1                ; 3 bits    ; 15 LEs        ; 12 LEs               ; 3 LEs                  ; Yes        ; |Tetrilog|act_cmd[0]                                                                                                                      ;
+; 4:1                ; 120 bits  ; 240 LEs       ; 240 LEs              ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|Mux42                                                                                                           ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux10                                                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux4                                                                                                               ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux20                                                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux15                                                                                                              ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux12                                                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux89                                                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux77                                                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux110                                                                                                             ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux105                                                                                                             ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux93                                                                                                              ;
+; 9:1                ; 9 bits    ; 54 LEs        ; 36 LEs               ; 18 LEs                 ; No         ; |Tetrilog|render:RENDER_1|grid_y[2]                                                                                                       ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Add25                                                                                                              ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 14 LEs               ; 2 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Add24                                                                                                              ;
 ; 14:1               ; 2 bits    ; 18 LEs        ; 16 LEs               ; 2 LEs                  ; No         ; |Tetrilog|action                                                                                                                          ;
 ; 12:1               ; 4 bits    ; 32 LEs        ; 20 LEs               ; 12 LEs                 ; No         ; |Tetrilog|Current                                                                                                                         ;
 ; 13:1               ; 2 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; No         ; |Tetrilog|Current                                                                                                                         ;
-; 80:1               ; 6 bits    ; 318 LEs       ; 318 LEs              ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|Mux60                                                                                                           ;
+; 80:1               ; 6 bits    ; 318 LEs       ; 318 LEs              ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|Mux125                                                                                                          ;
 ; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |Tetrilog|sync_y[2]                                                                                                                       ;
 ; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|sync_x[0]                                                                                                                       ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |Tetrilog|sound_player:SOUND|is_lower                                                                                                     ;
@@ -914,7 +908,8 @@ Encoding Type:  One-Hot
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[18][1][0]                                                                                                 ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[18][0][0]                                                                                                 ;
 ; 201:1              ; 3 bits    ; 402 LEs       ; 402 LEs              ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|tile_id_q[2]                                                                                 ;
-; 9:1                ; 9 bits    ; 54 LEs        ; 45 LEs               ; 9 LEs                  ; No         ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|vga_colour[2]                                                                                ;
+; 9:1                ; 6 bits    ; 36 LEs        ; 30 LEs               ; 6 LEs                  ; No         ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|vga_colour[2]                                                                                ;
+; 9:1                ; 3 bits    ; 18 LEs        ; 15 LEs               ; 3 LEs                  ; No         ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|vga_colour[0]                                                                                ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[7][9][0]                                                                                                  ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[7][8][0]                                                                                                  ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[7][7][0]                                                                                                  ;
@@ -1065,17 +1060,18 @@ Encoding Type:  One-Hot
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[13][2][0]                                                                                                 ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[13][1][0]                                                                                                 ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|board[13][0][0]                                                                                                 ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In|received_data[1]                                      ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In|received_data[5]                                      ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|kb_pend_cmd[1]                                                                                                                  ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In|data_shift_reg[6]                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In|data_shift_reg[2]                                     ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|cmd_out[2]                                                                                                 ;
-; 3:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|Xc[0]                                                                                        ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |Tetrilog|render:RENDER_1|draw_square:DRAWER|Xc[4]                                                                                        ;
 ; 4:1                ; 13 bits   ; 26 LEs        ; 0 LEs                ; 26 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[3]                   ;
 ; 4:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[2]                            ;
 ; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out|cur_bit[2]                                    ;
 ; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In|data_count[0]                                         ;
 ; 4:1                ; 17 bits   ; 34 LEs        ; 0 LEs                ; 34 LEs                 ; Yes        ; |Tetrilog|LogicPlayerDecode:KB|PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[8]                           ;
 ; 4:1                ; 26 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |Tetrilog|gravity_controller:GRAV|clock_cycles[0]                                                                                         ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |Tetrilog|MoveBlock:MB|Mux3                                                                                                               ;
 ; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |Tetrilog|render:RENDER_1|vga_adapter:VGA|vga_controller:controller|yCounter[9]                                                           ;
 ; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_d1n1:auto_generated|mux_khb:mux3|l3_w7_n4_mux_dataout         ;
 ; 33:1               ; 4 bits    ; 88 LEs        ; 88 LEs               ; 0 LEs                  ; No         ; |Tetrilog|render:RENDER_1|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_d1n1:auto_generated|mux_khb:mux3|l6_w7_n0_mux_dataout         ;
@@ -1354,7 +1350,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+------------------+-----------------------------------------+
 ; Parameter Name ; Value            ; Type                                    ;
 +----------------+------------------+-----------------------------------------+
-; initial_seed   ; 1110110011100000 ; Unsigned Binary                         ;
+; initial_seed   ; 1011111011101111 ; Unsigned Binary                         ;
 +----------------+------------------+-----------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -1370,6 +1366,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; X_OFFSET           ; 0011001000 ; Unsigned Binary            ;
 ; Y_OFFSET           ; 000000000  ; Unsigned Binary            ;
 ; BG                 ; 111111111  ; Unsigned Binary            ;
+; GRIDLINES          ; 110110110  ; Unsigned Binary            ;
 ; S_INIT             ; 0000       ; Unsigned Binary            ;
 ; S_INIT_WAIT        ; 0001       ; Unsigned Binary            ;
 ; S_IDLE             ; 0010       ; Unsigned Binary            ;
@@ -3288,11 +3285,17 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 +----------------------------------------------------------------+
 ; Port Connectivity Checks: "render:RENDER_1|draw_square:DRAWER" ;
-+--------------+-------+----------+------------------------------+
-; Port         ; Type  ; Severity ; Details                      ;
-+--------------+-------+----------+------------------------------+
-; solid_colour ; Input ; Info     ; Stuck at VCC                 ;
-+--------------+-------+----------+------------------------------+
++-------------------+-------+----------+-------------------------+
+; Port              ; Type  ; Severity ; Details                 ;
++-------------------+-------+----------+-------------------------+
+; solid_colour      ; Input ; Info     ; Stuck at VCC            ;
+; grid_colour[8..7] ; Input ; Info     ; Stuck at VCC            ;
+; grid_colour[5..4] ; Input ; Info     ; Stuck at VCC            ;
+; grid_colour[2..1] ; Input ; Info     ; Stuck at VCC            ;
+; grid_colour[6]    ; Input ; Info     ; Stuck at GND            ;
+; grid_colour[3]    ; Input ; Info     ; Stuck at GND            ;
+; grid_colour[0]    ; Input ; Info     ; Stuck at GND            ;
++-------------------+-------+----------+-------------------------+
 
 
 +------------------------------------------------+
@@ -3348,35 +3351,35 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 1970                        ;
+; arriav_ff             ; 1971                        ;
 ;     CLR               ; 23                          ;
 ;     CLR SCLR          ; 26                          ;
-;     ENA               ; 192                         ;
+;     ENA               ; 183                         ;
 ;     ENA CLR SCLR      ; 10                          ;
-;     ENA SCLR          ; 1316                        ;
+;     ENA SCLR          ; 1325                        ;
 ;     ENA SCLR SLD      ; 201                         ;
-;     SCLR              ; 75                          ;
-;     SLD               ; 1                           ;
-;     plain             ; 126                         ;
+;     SCLR              ; 70                          ;
+;     SLD               ; 2                           ;
+;     plain             ; 131                         ;
 ; arriav_io_obuf        ; 6                           ;
-; arriav_lcell_comb     ; 8507                        ;
-;     arith             ; 625                         ;
+; arriav_lcell_comb     ; 8685                        ;
+;     arith             ; 634                         ;
 ;         0 data inputs ; 31                          ;
-;         1 data inputs ; 331                         ;
-;         2 data inputs ; 129                         ;
+;         1 data inputs ; 336                         ;
+;         2 data inputs ; 133                         ;
 ;         3 data inputs ; 60                          ;
 ;         4 data inputs ; 62                          ;
 ;         5 data inputs ; 12                          ;
-;     extend            ; 828                         ;
-;         7 data inputs ; 828                         ;
-;     normal            ; 7020                        ;
+;     extend            ; 743                         ;
+;         7 data inputs ; 743                         ;
+;     normal            ; 7274                        ;
 ;         0 data inputs ; 2                           ;
 ;         1 data inputs ; 48                          ;
-;         2 data inputs ; 481                         ;
-;         3 data inputs ; 919                         ;
+;         2 data inputs ; 485                         ;
+;         3 data inputs ; 921                         ;
 ;         4 data inputs ; 1550                        ;
-;         5 data inputs ; 1970                        ;
-;         6 data inputs ; 2050                        ;
+;         5 data inputs ; 1985                        ;
+;         6 data inputs ; 2283                        ;
 ;     shared            ; 34                          ;
 ;         0 data inputs ; 5                           ;
 ;         1 data inputs ; 8                           ;
@@ -3388,7 +3391,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; stratixv_ram_block    ; 533                         ;
 ;                       ;                             ;
 ; Max LUT depth         ; 30.80                       ;
-; Average LUT depth     ; 9.27                        ;
+; Average LUT depth     ; 9.15                        ;
 +-----------------------+-----------------------------+
 
 
@@ -3397,7 +3400,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:02:38     ;
+; Top            ; 00:03:50     ;
 +----------------+--------------+
 
 
@@ -3407,7 +3410,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
-    Info: Processing started: Wed Dec 02 16:33:58 2026
+    Info: Processing started: Wed Dec 02 17:42:08 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Tetrilog -c Tetrilog
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -3449,7 +3452,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file rotate.
     Info (12023): Found entity 1: rotate File: C:/Users/chenm330/Tetrilog/rotate.v Line: 17
 Info (12021): Found 2 design units, including 2 entities, in source file render.v
     Info (12023): Found entity 1: render File: C:/Users/chenm330/Tetrilog/render.v Line: 7
-    Info (12023): Found entity 2: draw_square File: C:/Users/chenm330/Tetrilog/render.v Line: 273
+    Info (12023): Found entity 2: draw_square File: C:/Users/chenm330/Tetrilog/render.v Line: 276
 Info (12021): Found 2 design units, including 2 entities, in source file randomiser.v
     Info (12023): Found entity 1: Randomiser File: C:/Users/chenm330/Tetrilog/Randomiser.v Line: 12
     Info (12023): Found entity 2: LFSR_16bit File: C:/Users/chenm330/Tetrilog/Randomiser.v Line: 42
@@ -3501,22 +3504,22 @@ Info (12128): Elaborating entity "scoring_controller" for hierarchy "scoring_con
 Warning (10230): Verilog HDL assignment warning at scoring_controller.v(78): truncated value with size 32 to match size of target (4) File: C:/Users/chenm330/Tetrilog/scoring_controller.v Line: 78
 Info (12128): Elaborating entity "gravity_controller" for hierarchy "gravity_controller:GRAV" File: C:/Users/chenm330/Tetrilog/Tetrilog.v Line: 618
 Info (12128): Elaborating entity "render" for hierarchy "render:RENDER_1" File: C:/Users/chenm330/Tetrilog/Tetrilog.v Line: 633
-Warning (10270): Verilog HDL Case Statement warning at render.v(137): incomplete case statement has no default case item File: C:/Users/chenm330/Tetrilog/render.v Line: 137
-Info (10264): Verilog HDL Case Statement information at render.v(137): all case item expressions in this case statement are onehot File: C:/Users/chenm330/Tetrilog/render.v Line: 137
+Warning (10270): Verilog HDL Case Statement warning at render.v(140): incomplete case statement has no default case item File: C:/Users/chenm330/Tetrilog/render.v Line: 140
+Info (10264): Verilog HDL Case Statement information at render.v(140): all case item expressions in this case statement are onehot File: C:/Users/chenm330/Tetrilog/render.v Line: 140
 Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "board" into its bus
-Info (12128): Elaborating entity "draw_square" for hierarchy "render:RENDER_1|draw_square:DRAWER" File: C:/Users/chenm330/Tetrilog/render.v Line: 253
-Warning (10858): Verilog HDL warning at render.v(309): object rom_i used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 309
-Warning (10858): Verilog HDL warning at render.v(310): object rom_o used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 310
-Warning (10858): Verilog HDL warning at render.v(311): object rom_t used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 311
-Warning (10858): Verilog HDL warning at render.v(312): object rom_j used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 312
-Warning (10858): Verilog HDL warning at render.v(313): object rom_l used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 313
-Warning (10858): Verilog HDL warning at render.v(314): object rom_s used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 314
-Warning (10858): Verilog HDL warning at render.v(315): object rom_z used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 315
-Warning (10230): Verilog HDL assignment warning at render.v(301): truncated value with size 32 to match size of target (13) File: C:/Users/chenm330/Tetrilog/render.v Line: 301
-Warning (10230): Verilog HDL assignment warning at render.v(302): truncated value with size 32 to match size of target (13) File: C:/Users/chenm330/Tetrilog/render.v Line: 302
-Warning (10230): Verilog HDL assignment warning at render.v(393): truncated value with size 32 to match size of target (10) File: C:/Users/chenm330/Tetrilog/render.v Line: 393
-Warning (10230): Verilog HDL assignment warning at render.v(394): truncated value with size 32 to match size of target (9) File: C:/Users/chenm330/Tetrilog/render.v Line: 394
-Info (12128): Elaborating entity "vga_adapter" for hierarchy "render:RENDER_1|vga_adapter:VGA" File: C:/Users/chenm330/Tetrilog/render.v Line: 269
+Info (12128): Elaborating entity "draw_square" for hierarchy "render:RENDER_1|draw_square:DRAWER" File: C:/Users/chenm330/Tetrilog/render.v Line: 256
+Warning (10858): Verilog HDL warning at render.v(315): object rom_i used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 315
+Warning (10858): Verilog HDL warning at render.v(316): object rom_o used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 316
+Warning (10858): Verilog HDL warning at render.v(317): object rom_t used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 317
+Warning (10858): Verilog HDL warning at render.v(318): object rom_j used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 318
+Warning (10858): Verilog HDL warning at render.v(319): object rom_l used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 319
+Warning (10858): Verilog HDL warning at render.v(320): object rom_s used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 320
+Warning (10858): Verilog HDL warning at render.v(321): object rom_z used but never assigned File: C:/Users/chenm330/Tetrilog/render.v Line: 321
+Warning (10230): Verilog HDL assignment warning at render.v(306): truncated value with size 32 to match size of target (13) File: C:/Users/chenm330/Tetrilog/render.v Line: 306
+Warning (10230): Verilog HDL assignment warning at render.v(307): truncated value with size 32 to match size of target (13) File: C:/Users/chenm330/Tetrilog/render.v Line: 307
+Warning (10230): Verilog HDL assignment warning at render.v(399): truncated value with size 32 to match size of target (10) File: C:/Users/chenm330/Tetrilog/render.v Line: 399
+Warning (10230): Verilog HDL assignment warning at render.v(400): truncated value with size 32 to match size of target (9) File: C:/Users/chenm330/Tetrilog/render.v Line: 400
+Info (12128): Elaborating entity "vga_adapter" for hierarchy "render:RENDER_1|vga_adapter:VGA" File: C:/Users/chenm330/Tetrilog/render.v Line: 272
 Info (12128): Elaborating entity "vga_address_translator" for hierarchy "render:RENDER_1|vga_adapter:VGA|vga_address_translator:user_input_translator" File: C:/Users/chenm330/Tetrilog/vga_adapter.v Line: 128
 Info (12128): Elaborating entity "altsyncram" for hierarchy "render:RENDER_1|vga_adapter:VGA|altsyncram:VideoMemory" File: C:/Users/chenm330/Tetrilog/vga_adapter.v Line: 151
 Info (12130): Elaborated megafunction instantiation "render:RENDER_1|vga_adapter:VGA|altsyncram:VideoMemory" File: C:/Users/chenm330/Tetrilog/vga_adapter.v Line: 151
@@ -8023,27 +8026,27 @@ Warning (20013): Ignored 571 assignments for entity "DE1_SoC" -- entity does not
 Info (144001): Generated suppressed messages file C:/Users/chenm330/Tetrilog/output_files/Tetrilog.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 8 node(s), including 0 DDIO, 2 PLL, 0 transceiver and 0 LCELL
-Warning: RST port on the PLL is not properly connected on instance sound_player:SOUND|Audio_Controller:Audio_Controller|Audio_Clock:Audio_Clock|altpll:altpll_component|Audio_Clock_altpll:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/Users/chenm330/Tetrilog/db/audio_clock_altpll.v Line: 62
-    Info: Must be connected
 Warning: RST port on the PLL is not properly connected on instance render:RENDER_1|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/Users/chenm330/Tetrilog/db/altpll_80u.tdf Line: 33
+    Info: Must be connected
+Warning: RST port on the PLL is not properly connected on instance sound_player:SOUND|Audio_Controller:Audio_Controller|Audio_Clock:Audio_Clock|altpll:altpll_component|Audio_Clock_altpll:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/Users/chenm330/Tetrilog/db/audio_clock_altpll.v Line: 62
     Info: Must be connected
 Warning (21074): Design contains 3 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "KEY[2]" File: C:/Users/chenm330/Tetrilog/Tetrilog.v Line: 27
     Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/chenm330/Tetrilog/Tetrilog.v Line: 27
     Warning (15610): No output dependent on input pin "AUD_ADCDAT" File: C:/Users/chenm330/Tetrilog/Tetrilog.v Line: 32
-Info (21057): Implemented 9779 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 9962 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 6 input pins
     Info (21059): Implemented 74 output pins
     Info (21060): Implemented 6 bidirectional pins
-    Info (21061): Implemented 9155 logic cells
+    Info (21061): Implemented 9338 logic cells
     Info (21064): Implemented 533 RAM segments
     Info (21065): Implemented 2 PLLs
     Info (21062): Implemented 3 DSP elements
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 4117 warnings
-    Info: Peak virtual memory: 5944 megabytes
-    Info: Processing ended: Wed Dec 02 16:37:00 2026
-    Info: Elapsed time: 00:03:02
-    Info: Total CPU time (on all processors): 00:03:23
+    Info: Peak virtual memory: 5921 megabytes
+    Info: Processing ended: Wed Dec 02 17:46:15 2026
+    Info: Elapsed time: 00:04:07
+    Info: Total CPU time (on all processors): 00:04:27
 
 
 +------------------------------------------+

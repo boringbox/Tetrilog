@@ -1,110 +1,80 @@
 
-//determines whether piece is allowed to move
-//collision detection uses the formula: index = (row x 10) + column
-//this calculates which bit corresponds to a specific row & column
+// Determines whether a piece is allowed to move.
+// Board size: 10 columns x 20 rows.
+// Index formula: (row * 10) + column.
 
 module collision_detector(
+    input [199:0] board_cells,
 
-//use vector of 200 bits
-// 10 columns x 20 rows = 200 cells
-//each bit represents 1 square on Tetris board
+    // Active piece coordinates
+    input [3:0] x0, x1, x2, x3,
+    input [4:0] y0, y1, y2, y3,
 
-   input [199:0] board_cells,
-   
-//active piece coordinates
-//every Tetris piece consists of 4 individual squares
-//each square will have it’s own coordinates
-//[3:0] represents 0-15 which is enough for 10 columns
-//[4:0] represents 0-31 which is enough for 20 rows
+    // Candidate coordinates for the next position
+    input [3:0] sx0, sx1, sx2, sx3,
+    input [4:0] sy0, sy1, sy2, sy3,
 
-   input [3:0] x0, x1,x2,x3,
-   input [4:0] y0, y1, y2, y3,
-
-//new piece waiting to spawn coordinates
-
-   input [3:0] sx0, sx1,sx2,sx3,
-   input [4:0] sy0, sy1, sy2, sy3,
-
-//down_blocked = 1: current piece cannot move down
-//down_blocked = 0: current piece can move down
-//spawn_blocked = 1: next piece cannot spawn
-//spawn_blocked = 0: next piece can spawn
-
-   output reg down_blocked,
-   output reg spawn_blocked
+    output reg down_blocked,
+    output reg spawn_blocked
 );
 
-//collision detection depends on the current coordinates and
-//board content. Therefore, it is combinational logic
-//whenever input changes, logic recalculates output hence this
-//module doesn't need a clock
+// Combinational collision detection
+always @(*) begin
 
-always @(*)
-begin
-   
-//start by assuming neither collision exists because we need to
-//check all four squares
+    // Assume movement is allowed initially.
+    //then check conditions that could change them to 1
+    down_blocked = 1'b0; //is moving down blocked?
+    spawn_blocked = 1'b0; //is the proposed position blocked?
 
-   down_blocked = 0;
-   spawn_blocked = 0;
+    // 1. CHECK DOWNWARD COLLISION
+    // Check the cell directly below each current square.
+    // If a square is at row 19, it cannot move down.
 
-//checking first cell
-//x0 >= 10 means the square is outside the right edge of board
-//y0 >= 19 square is on bottom row, if moved down it’ll be outside
-//the board
-//if either condition is true, block cannot move down
-//else condition checks if soiree is immediately below the current 
-//square occupied
+    if (x0 >= 4'd10 || y0 >= 5'd19)
+        down_blocked = 1'b1;
+    else if (board_cells[((y0 + 1'b1) * 10) + x0] == 1'b1)
+        down_blocked = 1'b1;
 
-if (x0 >= 10 || y0 >= 19)
-    down_blocked = 1;
-else if (board_cells[(y0+1)*10+x0])
-     down_blocked = 1; //there is already a settled square there
+    if (x1 >= 4'd10 || y1 >= 5'd19)
+        down_blocked = 1'b1;
+    else if (board_cells[((y1 + 1'b1) * 10) + x1] == 1'b1)
+        down_blocked = 1'b1;
 
-//checking current cell position because a new piece hasn’t
-//fallen yet. Want to know whether starting position is occupied
-//Repeat 4 times for 4 squares in every piece
+    if (x2 >= 4'd10 || y2 >= 5'd19)
+        down_blocked = 1'b1;
+    else if (board_cells[((y2 + 1'b1) * 10) + x2] == 1'b1)
+        down_blocked = 1'b1;
 
-if(x0 >= 10 || y0 >= 20)
-   spawn_blocked = 1;
-else if(board_cells[y0*10 + x0])
-   spawn_blocked = 1;
+    if (x3 >= 4'd10 || y3 >= 5'd19)
+        down_blocked = 1'b1;
+    else if (board_cells[((y3 + 1'b1) * 10) + x3] == 1'b1)
+        down_blocked = 1'b1;
 
-//checking second cell
-if(x1 >= 10 || y1 >= 19)
-   down_blocked = 1;
-else if (board_cells[(y1+1)*10 + x1])
-   down_blocked = 1;
+    // 2. CHECK CANDIDATE MOVEMENT COLLISION
+    // Check all four proposed squares.
+    // Reject coordinates outside the board or
+    // coordinates that overlap an occupied cell.
 
-if(x1 >= 10 || y1 >= 20)
-   spawn_blocked = 1;
-else if (board_cells[y1 * 10 + x1])
-   spawn_blocked = 1;
+    if (sx0 >= 4'd10 || sy0 >= 5'd20)
+        spawn_blocked = 1'b1;
+    else if (board_cells[(sy0 * 10) + sx0] == 1'b1)
+        spawn_blocked = 1'b1;
 
-//checking third cell
-if(x2 >= 10 || y2 >= 19)
-  down_blocked = 1;
-else if (board_cells[(y2+1)*10 + x2])
-  down_blocked = 1;
+    if (sx1 >= 4'd10 || sy1 >= 5'd20)
+        spawn_blocked = 1'b1;
+    else if (board_cells[(sy1 * 10) + sx1] == 1'b1)
+        spawn_blocked = 1'b1;
 
-if(x2 >= 10 || y2 >= 20)
-  spawn_blocked = 1;
-else if (board_cells[y2*10 + x2])
-  spawn_blocked = 1;
+    if (sx2 >= 4'd10 || sy2 >= 5'd20)
+        spawn_blocked = 1'b1;
+    else if (board_cells[(sy2 * 10) + sx2] == 1'b1)
+        spawn_blocked = 1'b1;
 
-//checking fourth cell
-if(x3 >= 10 || y3 >= 19)
-  down_blocked = 1;
-else if (board_cells[(y3+1)*10 + x3])
-  down_blocked = 1;
+    if (sx3 >= 4'd10 || sy3 >= 5'd20)
+        spawn_blocked = 1'b1;
+    else if (board_cells[(sy3 * 10) + sx3] == 1'b1)
+        spawn_blocked = 1'b1;
 
-if(x3 >= 10 || y3 >= 20)
-  spawn_blocked = 1;
-else if (board_cells[y3*10 + x3])
-  spawn_blocked = 1;
-
- end
+end
 
 endmodule
-
-

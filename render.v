@@ -55,6 +55,7 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     parameter X_OFFSET = 10'd200; // (640 - 10*24) / 2 centres the board
     parameter Y_OFFSET = 9'd0;
     parameter BG = 9'b111111111; // bg colour (white)
+    parameter GRIDLINES = 9'b110110110; // light grey
 
     // State codes
     parameter S_INIT = 4'd0;
@@ -78,6 +79,7 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     reg draw_start, use_mif;
     reg inc_cell, step_grid, clear_cursors;
     reg [8:0] solid_colour;
+    reg [8:0] grid_colour;
     wire draw_done, write;
     wire [9:0] pix_x;
     wire [8:0] pix_y;
@@ -130,6 +132,7 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
         draw_start = 1'b0;
         use_mif = 1'b0;
         solid_colour = BG;
+        grid_colour = GRIDLINES;
         inc_cell = 1'b0;
         step_grid = 1'b0;
         clear_cursors = (Y_D == S_IDLE);
@@ -248,7 +251,7 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
     draw_square #(.CELL(CELL), .X_OFFSET(X_OFFSET), .Y_OFFSET(Y_OFFSET)) DRAWER (
         .clock(CLOCK_50), .resetn(resetn), .start(draw_start),
         .grid_x(grid_x), .grid_y(grid_y),
-        .use_mif(use_mif), .tile_id(tile_id), .solid_colour(solid_colour),
+        .use_mif(use_mif), .tile_id(tile_id), .solid_colour(solid_colour), .grid_colour(grid_colour),
         .done(draw_done), .pix_x(pix_x), .pix_y(pix_y),
         .write(write), .vga_colour(vga_colour));
 
@@ -270,12 +273,14 @@ module render(CLOCK_50, resetn, block_moved, block_locked, redraw_board, old_x0,
 
 endmodule
 
-module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, tile_id, solid_colour, done, pix_x, pix_y, write, vga_colour);
+module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, tile_id, solid_colour, grid_colour, done, pix_x, pix_y, write, vga_colour);
     input clock, resetn, start, use_mif;
     input [3:0] grid_x;
     input [4:0] grid_y;
     input [2:0] tile_id; // 1 I, 2 O, 3 T, 4 J, 5 L, 6 S, 7 Z
     input [8:0] solid_colour;
+    input [8:0] grid_colour;
+
     output done;
     output reg [9:0] pix_x; // based on vga adapter
     output reg [8:0] pix_y; // based on vga adapter
@@ -303,6 +308,7 @@ module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, tile_id, solid
     wire [4:0] tx = tx_full[10:6];
     wire [4:0] ty = ty_full[10:6];
     wire [ADDR_W-1:0] rom_addr = {ty, tx};
+
     // One M10K tile per piece. A clocked read is what makes Quartus keep these
     // in the RAM summary; a direct altsyncram instance was deleted during synthesis.
     // Paths are relative to the Quartus project at the repo root.
@@ -396,7 +402,14 @@ module draw_square(clock, resetn, start, grid_x, grid_y, use_mif, tile_id, solid
         end
     end
 
-    assign vga_colour = use_mif ? rom_colour : solid_colour;
+    wire on_edge = (Xc == CELL-1) || (Yc == CELL-1) || (grid_x == 4'd0 && Xc == 6'd0) || (grid_y == 5'd0 && Yc == 6'd0);
+
+    reg on_grid;
+
+    always @(posedge clock)
+        on_grid <= on_edge;
+
+    assign vga_colour = use_mif ? rom_colour : (on_grid ? grid_colour : solid_colour);
     assign done = (y_Q == S_DONE);
 
 endmodule

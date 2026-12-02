@@ -39,7 +39,7 @@ module Randomiser(Clock, Resetn, NextBlock, Piece);
 endmodule 
 
 
-module LFSR_16bit #(parameter initial_seed = 16'hECE0) (
+module LFSR_16bit #(parameter initial_seed = 16'hBEEF) (
     input wire resetn,
     input wire clock,
     output reg[15:0] rando

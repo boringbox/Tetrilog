@@ -1,4 +1,4 @@
-/* Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition */
+/* Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition */
 JedecChain;
 	FileRevision(JESD32A);
 	DefaultMfr(6E);
