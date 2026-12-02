@@ -1,5 +1,5 @@
 Timing Analyzer report for Tetrilog
-Wed Dec 02 17:51:22 2026
+Wed Dec 02 18:24:51 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 
 
@@ -99,16 +99,16 @@ refer to the applicable agreement for further details.
 ; Number detected on machine ; 12          ;
 ; Maximum allowed            ; 6           ;
 ;                            ;             ;
-; Average used               ; 3.35        ;
+; Average used               ; 3.30        ;
 ; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  50.1%      ;
-;     Processor 3            ;  49.5%      ;
-;     Processor 4            ;  49.4%      ;
-;     Processor 5            ;  42.9%      ;
-;     Processor 6            ;  42.9%      ;
+;     Processor 2            ;  49.0%      ;
+;     Processor 3            ;  48.3%      ;
+;     Processor 4            ;  48.0%      ;
+;     Processor 5            ;  42.2%      ;
+;     Processor 6            ;  42.2%      ;
 +----------------------------+-------------+
 
 
@@ -125,15 +125,15 @@ refer to the applicable agreement for further details.
 +-----------------------------------------------------------------------------------------------------------+-----------+--------+------------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+-----------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------+
-; Slow 1100mV 85C Model Fmax Summary                                                                                             ;
-+-----------+-----------------+-------------------------------------------------------------------------------------------+------+
-; Fmax      ; Restricted Fmax ; Clock Name                                                                                ; Note ;
-+-----------+-----------------+-------------------------------------------------------------------------------------------+------+
-; 43.44 MHz ; 43.44 MHz       ; CLOCK_50                                                                                  ;      ;
-; 63.78 MHz ; 63.78 MHz       ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
-; 312.7 MHz ; 312.7 MHz       ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ;      ;
-+-----------+-----------------+-------------------------------------------------------------------------------------------+------+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Fmax Summary                                                                                              ;
++------------+-----------------+-------------------------------------------------------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                                                                ; Note ;
++------------+-----------------+-------------------------------------------------------------------------------------------+------+
+; 44.59 MHz  ; 44.59 MHz       ; CLOCK_50                                                                                  ;      ;
+; 80.6 MHz   ; 80.6 MHz        ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
+; 304.79 MHz ; 304.79 MHz      ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ;      ;
++------------+-----------------+-------------------------------------------------------------------------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
 
@@ -148,9 +148,9 @@ HTML report is unavailable in plain text report export.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                                  ; -4.749 ; -19.490       ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -2.198 ; -123.927      ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 24.321 ; 0.000         ;
+; CLOCK_50                                                                                  ; -5.043 ; -15.655       ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -2.281 ; -126.668      ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 27.593 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -159,9 +159,9 @@ HTML report is unavailable in plain text report export.
 +-------------------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                                     ; Slack ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                                  ; 0.220 ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.400 ; 0.000         ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.451 ; 0.000         ;
+; CLOCK_50                                                                                  ; 0.357 ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.404 ; 0.000         ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.445 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -182,10 +182,10 @@ No paths to report.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -0.394 ; -35.494       ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -0.394 ; -35.350       ;
 ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                                  ; 8.852  ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.752 ; 0.000         ;
+; CLOCK_50                                                                                  ; 8.853  ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.755 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -200,9 +200,9 @@ No synchronizer chains to report.
 +------------+-----------------+-------------------------------------------------------------------------------------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name                                                                                ; Note ;
 +------------+-----------------+-------------------------------------------------------------------------------------------+------+
-; 42.12 MHz  ; 42.12 MHz       ; CLOCK_50                                                                                  ;      ;
-; 66.97 MHz  ; 66.97 MHz       ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
-; 312.89 MHz ; 312.89 MHz      ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ;      ;
+; 43.15 MHz  ; 43.15 MHz       ; CLOCK_50                                                                                  ;      ;
+; 83.9 MHz   ; 83.9 MHz        ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
+; 304.97 MHz ; 304.97 MHz      ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ;      ;
 +------------+-----------------+-------------------------------------------------------------------------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -212,9 +212,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                                  ; -4.610 ; -25.460       ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -2.196 ; -120.721      ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 25.067 ; 0.000         ;
+; CLOCK_50                                                                                  ; -4.905 ; -21.324       ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -2.279 ; -123.057      ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 28.081 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -223,9 +223,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-------------------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                                     ; Slack ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                                  ; 0.207 ; 0.000         ;
+; CLOCK_50                                                                                  ; 0.358 ; 0.000         ;
 ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.369 ; 0.000         ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.466 ; 0.000         ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.456 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -246,10 +246,10 @@ No paths to report.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -0.394 ; -35.201       ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -0.394 ; -34.732       ;
 ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                                  ; 8.799  ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.730 ; 0.000         ;
+; CLOCK_50                                                                                  ; 8.805  ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.736 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -264,9 +264,9 @@ No synchronizer chains to report.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                                  ; -3.822 ; -3.822        ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -1.012 ; -52.518       ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 28.302 ; 0.000         ;
+; CLOCK_50                                                                                  ; -3.926 ; -3.926        ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -1.061 ; -54.718       ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 31.155 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -275,9 +275,9 @@ No synchronizer chains to report.
 +-------------------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                                     ; Slack ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                                  ; 0.129 ; 0.000         ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.161 ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.238 ; 0.000         ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.166 ; 0.000         ;
+; CLOCK_50                                                                                  ; 0.178 ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.243 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -298,10 +298,10 @@ No paths to report.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.088  ; 0.000         ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.074  ; 0.000         ;
 ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                                  ; 8.797  ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.876 ; 0.000         ;
+; CLOCK_50                                                                                  ; 8.787  ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.881 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -316,9 +316,9 @@ No synchronizer chains to report.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                                  ; -3.253 ; -3.253        ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -0.873 ; -45.200       ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 29.890 ; 0.000         ;
+; CLOCK_50                                                                                  ; -3.342 ; -3.342        ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -0.912 ; -46.645       ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 32.288 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -327,9 +327,9 @@ No synchronizer chains to report.
 +-------------------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                                     ; Slack ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                                  ; 0.118 ; 0.000         ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.152 ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.210 ; 0.000         ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.153 ; 0.000         ;
+; CLOCK_50                                                                                  ; 0.168 ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.218 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -350,10 +350,10 @@ No paths to report.
 +-------------------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                                     ; Slack  ; End Point TNS ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.109  ; 0.000         ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 0.101  ; 0.000         ;
 ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                                  ; 8.788  ; 0.000         ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.879 ; 0.000         ;
+; CLOCK_50                                                                                  ; 8.782  ; 0.000         ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.881 ; 0.000         ;
 +-------------------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -368,16 +368,16 @@ No synchronizer chains to report.
 +--------------------------------------------------------------------------------------------+----------+-------+----------+---------+---------------------+
 ; Clock                                                                                      ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +--------------------------------------------------------------------------------------------+----------+-------+----------+---------+---------------------+
-; Worst-case Slack                                                                           ; -4.749   ; 0.118 ; N/A      ; N/A     ; -0.394              ;
-;  CLOCK_50                                                                                  ; -4.749   ; 0.118 ; N/A      ; N/A     ; 8.788               ;
+; Worst-case Slack                                                                           ; -5.043   ; 0.153 ; N/A      ; N/A     ; -0.394              ;
+;  CLOCK_50                                                                                  ; -5.043   ; 0.168 ; N/A      ; N/A     ; 8.782               ;
 ;  RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; N/A      ; N/A   ; N/A      ; N/A     ; 1.666               ;
-;  RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 24.321   ; 0.210 ; N/A      ; N/A     ; 18.730              ;
-;  sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -2.198   ; 0.152 ; N/A      ; N/A     ; -0.394              ;
-; Design-wide TNS                                                                            ; -146.181 ; 0.0   ; 0.0      ; 0.0     ; -35.494             ;
-;  CLOCK_50                                                                                  ; -25.460  ; 0.000 ; N/A      ; N/A     ; 0.000               ;
+;  RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 27.593   ; 0.218 ; N/A      ; N/A     ; 18.736              ;
+;  sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -2.281   ; 0.153 ; N/A      ; N/A     ; -0.394              ;
+; Design-wide TNS                                                                            ; -144.381 ; 0.0   ; 0.0      ; 0.0     ; -35.35              ;
+;  CLOCK_50                                                                                  ; -21.324  ; 0.000 ; N/A      ; N/A     ; 0.000               ;
 ;  RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; N/A      ; N/A   ; N/A      ; N/A     ; 0.000               ;
 ;  RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.000    ; 0.000 ; N/A      ; N/A     ; 0.000               ;
-;  sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -123.927 ; 0.000 ; N/A      ; N/A     ; -35.494             ;
+;  sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; -126.668 ; 0.000 ; N/A      ; N/A     ; -35.350             ;
 +--------------------------------------------------------------------------------------------+----------+-------+----------+---------+---------------------+
 
 
@@ -848,8 +848,8 @@ No synchronizer chains to report.
 +-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+--------------+----------+----------+----------+
 ; CLOCK_50                                                                                  ; CLOCK_50                                                                                  ; > 2147483647 ; 0        ; 0        ; 0        ;
 ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; CLOCK_50                                                                                  ; 1            ; 1        ; 0        ; 0        ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 95362        ; 0        ; 0        ; 0        ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 708          ; 0        ; 0        ; 0        ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 95390        ; 0        ; 0        ; 0        ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 747          ; 0        ; 0        ; 0        ;
 +-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+--------------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -861,8 +861,8 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 +-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+--------------+----------+----------+----------+
 ; CLOCK_50                                                                                  ; CLOCK_50                                                                                  ; > 2147483647 ; 0        ; 0        ; 0        ;
 ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; CLOCK_50                                                                                  ; 1            ; 1        ; 0        ; 0        ;
-; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 95362        ; 0        ; 0        ; 0        ;
-; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 708          ; 0        ; 0        ; 0        ;
+; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 95390        ; 0        ; 0        ; 0        ;
+; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK                                               ; 747          ; 0        ; 0        ; 0        ;
 +-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+--------------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -887,9 +887,9 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; Illegal Clocks                  ; 0     ; 0    ;
 ; Unconstrained Clocks            ; 0     ; 0    ;
 ; Unconstrained Input Ports       ; 7     ; 7    ;
-; Unconstrained Input Port Paths  ; 1992  ; 1992 ;
+; Unconstrained Input Port Paths  ; 1991  ; 1991 ;
 ; Unconstrained Output Ports      ; 70    ; 70   ;
-; Unconstrained Output Port Paths ; 2284  ; 2284 ;
+; Unconstrained Output Port Paths ; 2302  ; 2302 ;
 +---------------------------------+-------+------+
 
 
@@ -1098,7 +1098,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
-    Info: Processing started: Wed Dec 02 17:51:03 2026
+    Info: Processing started: Wed Dec 02 18:24:33 2026
 Info: Command: quartus_sta Tetrilog -c Tetrilog
 Info: qsta_default_script.tcl version: #1
 Warning (20013): Ignored 571 assignments for entity "DE1_SoC" -- entity does not exist in design
@@ -1698,27 +1698,27 @@ Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1100mV 85C Model
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -4.749
+Info (332146): Worst-case setup slack is -5.043
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -4.749             -19.490 CLOCK_50 
-    Info (332119):    -2.198            -123.927 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
-    Info (332119):    24.321               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.220
+    Info (332119):    -5.043             -15.655 CLOCK_50 
+    Info (332119):    -2.281            -126.668 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):    27.593               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.357
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.220               0.000 CLOCK_50 
-    Info (332119):     0.400               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):     0.451               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):     0.357               0.000 CLOCK_50 
+    Info (332119):     0.404               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.445               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -0.394
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.394             -35.494 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):    -0.394             -35.350 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.852               0.000 CLOCK_50 
-    Info (332119):    18.752               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.853               0.000 CLOCK_50 
+    Info (332119):    18.755               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info: Analyzing Slow 1100mV 0C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
@@ -1730,27 +1730,27 @@ Info (332097): The following timing edges are non-unate.  The Timing Analyzer wi
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -4.610
+Info (332146): Worst-case setup slack is -4.905
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -4.610             -25.460 CLOCK_50 
-    Info (332119):    -2.196            -120.721 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
-    Info (332119):    25.067               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.207
+    Info (332119):    -4.905             -21.324 CLOCK_50 
+    Info (332119):    -2.279            -123.057 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):    28.081               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.358
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.207               0.000 CLOCK_50 
+    Info (332119):     0.358               0.000 CLOCK_50 
     Info (332119):     0.369               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):     0.466               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):     0.456               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -0.394
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.394             -35.201 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):    -0.394             -34.732 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.799               0.000 CLOCK_50 
-    Info (332119):    18.730               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.805               0.000 CLOCK_50 
+    Info (332119):    18.736               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info: Analyzing Fast 1100mV 85C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
@@ -1762,27 +1762,27 @@ Info (332097): The following timing edges are non-unate.  The Timing Analyzer wi
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -3.822
+Info (332146): Worst-case setup slack is -3.926
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.822              -3.822 CLOCK_50 
-    Info (332119):    -1.012             -52.518 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
-    Info (332119):    28.302               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.129
+    Info (332119):    -3.926              -3.926 CLOCK_50 
+    Info (332119):    -1.061             -54.718 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):    31.155               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.166
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.129               0.000 CLOCK_50 
-    Info (332119):     0.161               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
-    Info (332119):     0.238               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.166               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):     0.178               0.000 CLOCK_50 
+    Info (332119):     0.243               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.088
+Info (332146): Worst-case minimum pulse width slack is 0.074
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.088               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):     0.074               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.797               0.000 CLOCK_50 
-    Info (332119):    18.876               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.787               0.000 CLOCK_50 
+    Info (332119):    18.881               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info: Analyzing Fast 1100mV 0C Model
 Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
     Info (332098): Cell: RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL  from: refclkin  to: fbclk
@@ -1792,33 +1792,33 @@ Info (332097): The following timing edges are non-unate.  The Timing Analyzer wi
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -3.253
+Info (332146): Worst-case setup slack is -3.342
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.253              -3.253 CLOCK_50 
-    Info (332119):    -0.873             -45.200 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
-    Info (332119):    29.890               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.118
+    Info (332119):    -3.342              -3.342 CLOCK_50 
+    Info (332119):    -0.912             -46.645 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):    32.288               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.153
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.118               0.000 CLOCK_50 
-    Info (332119):     0.152               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
-    Info (332119):     0.210               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.153               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):     0.168               0.000 CLOCK_50 
+    Info (332119):     0.218               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.109
+Info (332146): Worst-case minimum pulse width slack is 0.101
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.109               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
+    Info (332119):     0.101               0.000 sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.788               0.000 CLOCK_50 
-    Info (332119):    18.879               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.782               0.000 CLOCK_50 
+    Info (332119):    18.881               0.000 RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 578 warnings
-    Info: Peak virtual memory: 5432 megabytes
-    Info: Processing ended: Wed Dec 02 17:51:22 2026
-    Info: Elapsed time: 00:00:19
-    Info: Total CPU time (on all processors): 00:00:55
+    Info: Peak virtual memory: 5430 megabytes
+    Info: Processing ended: Wed Dec 02 18:24:51 2026
+    Info: Elapsed time: 00:00:18
+    Info: Total CPU time (on all processors): 00:00:53
 
 

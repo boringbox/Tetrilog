@@ -89,7 +89,7 @@ begin
         9'h16B, 9'h01C: cmd = CMD_LEFT;     // Left arrow  (E0 6B), A (1C)
         9'h174, 9'h023: cmd = CMD_RIGHT;    // Right arrow (E0 74), D (23)
         9'h029, 9'h032: cmd = CMD_PLACE;    // Space (29), B (32)
-        9'h02D:         cmd = CMD_ROTATE;   // R (2D)
+        9'h02D, 9'h175: cmd = CMD_ROTATE;   // R (2D), Up arrow (E0
         9'h021:         cmd = CMD_HOLD;     // C (21)
         default:        cmd = CMD_NONE;
     endcase

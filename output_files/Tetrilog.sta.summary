@@ -3,59 +3,59 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -4.749
-TNS   : -19.490
+Slack : -5.043
+TNS   : -15.655
 
 Type  : Slow 1100mV 85C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : -2.198
-TNS   : -123.927
+Slack : -2.281
+TNS   : -126.668
 
 Type  : Slow 1100mV 85C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 24.321
+Slack : 27.593
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.220
+Slack : 0.357
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.400
+Slack : 0.404
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : 0.451
+Slack : 0.445
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
 Slack : -0.394
-TNS   : -35.494
+TNS   : -35.350
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.852
+Slack : 8.853
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.752
+Slack : 18.755
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -4.610
-TNS   : -25.460
+Slack : -4.905
+TNS   : -21.324
 
 Type  : Slow 1100mV 0C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : -2.196
-TNS   : -120.721
+Slack : -2.279
+TNS   : -123.057
 
 Type  : Slow 1100mV 0C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 25.067
+Slack : 28.081
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.207
+Slack : 0.358
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
@@ -63,51 +63,51 @@ Slack : 0.369
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : 0.466
+Slack : 0.456
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
 Slack : -0.394
-TNS   : -35.201
+TNS   : -34.732
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.799
+Slack : 8.805
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.730
+Slack : 18.736
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -3.822
-TNS   : -3.822
+Slack : -3.926
+TNS   : -3.926
 
 Type  : Fast 1100mV 85C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : -1.012
-TNS   : -52.518
+Slack : -1.061
+TNS   : -54.718
 
 Type  : Fast 1100mV 85C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 28.302
-TNS   : 0.000
-
-Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.129
+Slack : 31.155
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : 0.161
+Slack : 0.166
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
+Slack : 0.178
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.238
+Slack : 0.243
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : 0.088
+Slack : 0.074
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
@@ -115,39 +115,39 @@ Slack : 1.666
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.797
+Slack : 8.787
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.876
+Slack : 18.881
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -3.253
-TNS   : -3.253
+Slack : -3.342
+TNS   : -3.342
 
 Type  : Fast 1100mV 0C Model Setup 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : -0.873
-TNS   : -45.200
+Slack : -0.912
+TNS   : -46.645
 
 Type  : Fast 1100mV 0C Model Setup 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 29.890
-TNS   : 0.000
-
-Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.118
+Slack : 32.288
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : 0.152
+Slack : 0.153
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
+Slack : 0.168
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.210
+Slack : 0.218
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'sound_player:SOUND|avconf:avc|mI2C_CTRL_CLK'
-Slack : 0.109
+Slack : 0.101
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
@@ -155,11 +155,11 @@ Slack : 1.666
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.788
+Slack : 8.782
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'RENDER_1|VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.879
+Slack : 18.881
 TNS   : 0.000
 
 ------------------------------------------------------------
