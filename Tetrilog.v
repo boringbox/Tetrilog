@@ -17,7 +17,8 @@ A new piece takes that tick instead. The interval shortens as lines are cleared.
 module Tetrilog(CLOCK_50, KEY, PS2_CLK, PS2_DAT,
                 VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, 
 				AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, AUD_XCK, AUD_DACDAT,
-                FPGA_I2C_SCLK, FPGA_I2C_SDAT);
+                FPGA_I2C_SCLK, FPGA_I2C_SDAT,
+                HEX0, HEX1, HEX2, HEX3, HEX4, HEX5);
 
 /*****************************************************************************
 *                             Port Declarations                             *
@@ -33,6 +34,7 @@ inout  AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK;
 output AUD_XCK, AUD_DACDAT;
 output FPGA_I2C_SCLK;
 inout  FPGA_I2C_SDAT;
+output [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
 
 /*****************************************************************************
 *                           Parameter Declarations                          *
@@ -637,5 +639,7 @@ sound_player #(.DEPTH(22196)) SOUND (
 	.AUD_BCLK(AUD_BCLK), .AUD_ADCLRCK(AUD_ADCLRCK), .AUD_DACLRCK(AUD_DACLRCK),
 	.AUD_XCK(AUD_XCK), .AUD_DACDAT(AUD_DACDAT),
 	.FPGA_I2C_SCLK(FPGA_I2C_SCLK), .FPGA_I2C_SDAT(FPGA_I2C_SDAT));
+
+score_display SD (score, HEX0, HEX1, HEX2, HEX3, HEX4, HEX5);
 
 endmodule
