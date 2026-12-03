@@ -15,7 +15,7 @@ Press KEY[0] for reset, KEY[1] to start game
 
 | Key | Function |
 | :---: | --- |
-| `W` / `↑` | Rotate block |
+| `R` / `↑` | Rotate block |
 | `A` / `←` | Move block left |
 | `D` / `→` | Move block right |
 | `S` / `↓` | Move block down |
