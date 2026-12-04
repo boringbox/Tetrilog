@@ -20,7 +20,7 @@ Figure 2: High Level of Block Diagram
 Press KEY[0] for reset, KEY[1] to start game
 
 | Key | Function |
-| :---: | --- |
+| --- |
 | `R` / `↑` | Rotate block |
 | `A` / `←` | Move block left |
 | `D` / `→` | Move block right |
@@ -28,12 +28,12 @@ Press KEY[0] for reset, KEY[1] to start game
 | `Space` | Place block |
 
 
-## What's next 
+## What's next
 
-| We are considering the following implementations |
-| :---: | --- |
-| Ability to hold block |
-| Adding a counter to track how often a block is given to prevent some blocks being given too many times |
-| Adding more visuals to the VGA output such as Score, Next Block and Block being held|
-| Showing where the block will be placed |
-| 2 Player Version |
+We are considering the following implementations:
+
+* Ability to hold a block
+* A counter that tracks how often each block is given, so no block comes up too often
+* More visuals on the VGA output, such as the score, the next block and the held block
+* A preview of where the block will land
+* A 2-player version
