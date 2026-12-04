@@ -9,6 +9,8 @@ Tetris with basic functionality written in Verilog for the DE1-SoC board
 * Player input read from a keyboard through the PS/2 Controller
 * Output includes rendering through a VGA display (visuals), speaker for audio and HEX segments (score)
 
+
+
 ## Controls
 
 Press KEY[0] for reset, KEY[1] to start game
@@ -20,3 +22,14 @@ Press KEY[0] for reset, KEY[1] to start game
 | `D` / `→` | Move block right |
 | `S` / `↓` | Move block down |
 | `Space` | Place block |
+
+
+## What's next 
+
+| We are considering the following implementations |
+| :---: | --- |
+| Ability to hold block |
+| Adding a counter to track how often a block is given to prevent some blocks being given too many times |
+| Adding more visuals to the VGA output such as Score, Next Block and Block being held|
+| Showing where the block will be placed |
+| 2 Player Version |
