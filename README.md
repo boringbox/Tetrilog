@@ -9,7 +9,11 @@ Tetris with basic functionality written in Verilog for the DE1-SoC board
 * Player input read from a keyboard through the PS/2 Controller
 * Output includes rendering through a VGA display (visuals), speaker for audio and HEX segments (score)
 
-<img width="370" height="270" alt="Image" src="https://github.com/boringbox/Tetrilog/blob/main/img/ECE241%20Final%20Project%20Tetris(1).png" />
+<img width="370" height="270" alt="Example of game running" src="https://github.com/boringbox/Tetrilog/blob/main/img/ECE241%20Final%20Project%20Tetris(1).png" />
+Figure 1: Example of game running
+
+<img width="370" height="270" alt="High Level Block Diagram" src="https://github.com/boringbox/Tetrilog/blob/main/img/ECE241%20Final%20Project%20Tetris.png" />
+Figure 2: High Level of Block Diagram 
 
 ## Controls
 
