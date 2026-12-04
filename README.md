@@ -20,7 +20,7 @@ Figure 2: High Level of Block Diagram
 Press KEY[0] for reset, KEY[1] to start game
 
 | Key | Function |
-| --- |
+| :---: | --- |
 | `R` / `↑` | Rotate block |
 | `A` / `←` | Move block left |
 | `D` / `→` | Move block right |
