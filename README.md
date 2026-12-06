@@ -1,6 +1,7 @@
 # Tetrilog
 
-Tetris with basic functionality written in Verilog for the DE1-SoC board
+Tetris with basic functionality written in Verilog for the DE1-SoC board. In the interest of not committing an academic offence, the code will not be shown publicly. If you are interested, please reach out to my email:
+yujie.seah@mail.utoronto.ca or yseah20@gmail.com 
 
 ## Description
 
