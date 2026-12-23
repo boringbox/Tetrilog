@@ -3,6 +3,8 @@
 Tetris with basic functionality written in Verilog for the DE1-SoC board. In the interest of not committing an academic offence, the code will not be shown publicly. If you are interested, please reach out to my email:
 yujie.seah@mail.utoronto.ca or yseah20@gmail.com 
 
+Additional Link: [https://canva.link/pdoivwzaml3ugnj](https://drive.google.com/file/d/1KnSVW9ei0EGI6kqo7PW6KzCRbhRFGGEp/view?usp=sharing)
+
 ## Description
 
 * Basic game of Tetris with move, rotate and place
